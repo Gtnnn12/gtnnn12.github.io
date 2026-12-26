@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowLeft,
@@ -9,9 +9,20 @@ import {
   Github,
   Layers3,
   Menu,
+  MessageCircle,
+  Mic,
+  Hash,
+  Users,
+  Settings,
+  Compass,
+  Search,
+  Plus,
+  ArrowRight,
+  Video,
   X,
 } from "lucide-react";
 import "../portfolio.css";
+import { mountPixelField } from "../pixel-field";
 
 type View = "home" | "vertex" | "archive";
 const github = "https://github.com/Gtnnn12";
@@ -84,52 +95,52 @@ function Header({ home }: { home: boolean }) {
   );
 }
 
-const chapters = [
- {n:"01",title:"Un lugar para tu gente.",desc:"Vertex nace para acercar la comunicación digital a los grupos de amigos y las comunidades.",label:"LA IDEA"},
- {n:"02",title:"La interfaz también importa.",desc:"Diseño de interfaces, personalización y una app de escritorio pensada para sentirse cercana.",label:"EL PRODUCTO"},
- {n:"03",title:"De la idea al lanzamiento.",desc:"Web y sistema de cuentas en desarrollo. Explora el sitio oficial para seguir las novedades.",label:"EN DESARROLLO"},
-];
-function VertexStory({detail=false}:{detail?:boolean}){
- const [active,setActive]=useState(0);
- useEffect(()=>{
-  const section=document.getElementById("proyectos");
-  if(!section)return;
-  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced)return;
-  let frame=0; const update=()=>{
-   frame=0;
-   const box=section.getBoundingClientRect();const distance=Math.max(1,box.height-window.innerHeight);
-   if(window.innerWidth<=720)return;
-   const progress=Math.max(0,Math.min(1,-box.top/distance));
-   section.style.setProperty("--progress",String(progress));
-   const next=Math.min(2,Math.floor(progress*3));setActive(old=>old===next?old:next);
-  };
-  const scroll=()=>{if(!frame)frame=requestAnimationFrame(update)};
-  update();window.addEventListener("scroll",scroll,{passive:true});window.addEventListener("resize",scroll);
-  return ()=>{window.removeEventListener("scroll",scroll);window.removeEventListener("resize",scroll);if(frame)cancelAnimationFrame(frame)};
- },[]);
- function choose(n:number){setActive(n); const section=document.getElementById("proyectos");if(section&&window.innerWidth>720&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){const top=section.getBoundingClientRect().top+window.scrollY;const distance=Math.max(1,section.offsetHeight-window.innerHeight);window.scrollTo({top:top+distance*(n===2?.94:(n+.15)/3),behavior:"smooth"})}}
- return <section id="proyectos" className="pf-section pf-project-section pf-story" data-active={active}>
-  <div className="pf-story-stick">
-   <div className="pf-story-top"><span><i/> PROYECTO DESTACADO / 01</span><span>VERTEX — CASO DE ESTUDIO</span></div>
-   <div className="pf-story-grid">
-    <div className="pf-story-copy"><div className="pf-project-state"><span className="pf-status-dot"/> En desarrollo</div><p className="pf-story-index">{chapters[active]!.n} / 03 <span>{chapters[active]!.label}</span></p><div className="pf-chapter-copy" key={active}><h2>{chapters[active]!.title}</h2><p>{chapters[active]!.desc}</p></div><div className="pf-story-actions"><a className="pf-button pf-button-primary" href={vertex} target="_blank" rel="noreferrer">Visitar Vertex <ArrowUpRight size={17}/></a>{!detail&&<a className="pf-textlink" href="/vertex">Más sobre el proyecto <ArrowRightIcon/></a>}</div></div>
-    <div className="pf-film pf-glass" data-glass aria-label="Composición visual de Vertex, ilustración del concepto de producto">
-      <div className="pf-film-label"><span><i/> vertex.</span><span>CONCEPTO VISUAL — 0{active+1}</span></div>
-      <div className="pf-film-inner">
-       <div className="pf-scene pf-scene-0" aria-hidden={active!==0}><div className="pf-poster-shape pf-poster-a"/><div className="pf-poster-shape pf-poster-b"/><div className="pf-scene-title"><span>Haz sitio</span><span>para tu</span><strong>gente.</strong></div><span className="pf-small-stamp">COMUNICACIÓN<br/>Y COMUNIDAD</span></div>
-       <div className="pf-scene pf-scene-1" aria-hidden={active!==1}><span className="pf-scene-label">CONCEPTO · NO ES UNA CAPTURA</span><div className="pf-social-stack"><div className="pf-bubble pf-bubble-1"><span className="pf-dot-avatar">A</span><div><b>Conversaciones</b><small>La gente, en el centro.</small></div></div><div className="pf-bubble pf-bubble-2"><span className="pf-dot-avatar">#</span><div><b>Comunidades</b><small>Espacios compartidos.</small></div></div><div className="pf-bubble pf-bubble-3"><span className="pf-dot-avatar">♫</span><div><b>Salas de voz</b><small>Momentos en compañía.</small></div></div></div></div>
-       <div className="pf-scene pf-scene-2" aria-hidden={active!==2}><div className="pf-scene-3copy"><span>DESARROLLO INDEPENDIENTE</span><h3>De la idea.<br/>A la realidad<span>.</span></h3><div className="pf-story-taglist"><span>React</span><span>TypeScript</span><span>Electron</span><span>Node.js</span></div></div><div className="pf-ribbon" /></div>
-      </div>
-      <div className="pf-film-bottom"><span>VERTEX / 2026</span><div className="pf-film-controls" role="group" aria-label="Capítulos de Vertex">{chapters.map((c,i)=><button type="button" className={i===active?"is-active":""} key={c.n} onClick={()=>choose(i)} aria-pressed={i===active} aria-label={c.label}>{c.n}</button>)}</div><span className="pf-film-count">0{active+1}:03</span></div>
+const demoTabs=["Conversaciones","Comunidades","Voz"];
+const demoMessages=[["N","Nora","18:42","¿Nos vemos esta noche?"],["M","Mateo","18:43","¡Sí! Dejo el canal listo."],["L","Luna","18:45","Perfecto, me apunto. ✦"],["N","Nora","18:46","¡Nos vemos por aquí!"]];
+function IconCycle(){return <span className="pf-inline-icon" aria-hidden="true"><span><Code2 size={26} strokeWidth={2.2}/></span><span><Layers3 size={26} strokeWidth={2.2}/></span><span><MessageCircle size={26} strokeWidth={2.2}/></span></span>}
+function PixelField(){const ref=useRef<HTMLCanvasElement>(null);useEffect(()=>{if(ref.current)return mountPixelField(ref.current);return undefined},[]);return <div className="pf-pixel-stage" aria-hidden="true"><canvas ref={ref} className="pf-pixel-canvas"/><span className="pf-pixel-id">GTNN / DIGITAL WORKS</span><span className="pf-pixel-coord">X 01 · Y 26</span></div>}
+function DemoWindow({mode}:{mode:number}){
+ return <div className="pf-demo-window" data-mode={mode}>
+ <div className="pf-demo-titlebar"><div className="pf-window-dots"><i/><i/><i/></div><span>vertex</span><span className="pf-window-meta">DEMOSTRACIÓN</span></div>
+ <div className="pf-app-grid">
+  <aside className="pf-app-rail" aria-hidden="true"><span className="pf-vmark">v</span><span className="pf-app-server active">L</span><span className="pf-app-server pf-server-two">P</span><span className="pf-app-server pf-server-three">+</span><span className="pf-app-rail-bottom"><Settings size={14}/></span></aside>
+  <aside className="pf-app-side"><div className="pf-app-search"><Search size={12}/> Buscar</div><div className="pf-app-space"><span>La sobremesa</span><span>⌄</span></div><div className="pf-app-cat">COMUNIDAD</div><div className={mode===0?"pf-app-channel current":"pf-app-channel"}><Hash size={12}/> general</div><div className="pf-app-channel"><Hash size={12}/> planes-del-finde</div><div className={mode===1?"pf-app-channel current":"pf-app-channel"}><Compass size={12}/> Explorar</div><div className="pf-app-cat">SALAS DE VOZ</div><div className={mode===2?"pf-app-channel current":"pf-app-channel"}><Mic size={12}/> La sala</div><div className="pf-app-user"><span className="pf-avatar a-orange">G</span><span>Invitado <small>Demo</small></span><Mic size={13}/></div></aside>
+  <div className="pf-app-content">
+   <div className="pf-app-contentbar">{mode===0?<><Hash size={15}/> general</>:mode===1?<><Compass size={15}/> Explorar comunidades</>:<><Mic size={15}/> La sala</>}<span><Users size={14}/><Search size={13}/></span></div>
+   {mode===0&&<div className="pf-app-mode pf-app-chat" key="chat"><div className="pf-app-intro"><span className="pf-app-intro-icon">#</span><strong>Bienvenido a general.</strong><small>Un lugar para hablar con tu gente.</small></div><div className="pf-app-day"><span/>HOY<span/></div>{demoMessages.map((m,i)=><div className="pf-demo-msg" key={i}><span className={"pf-avatar a-"+["orange","blue","violet","orange"][i]}>{m[0]}</span><div><div className="pf-msg-name">{m[1]} <small>{m[2]}</small></div><p>{m[3]}</p></div></div>)}<div className="pf-app-compose"><Plus size={14}/> Escribe un mensaje… <span>◇</span></div></div>}
+   {mode===1&&<div className="pf-app-mode pf-app-explore" key="explore"><div className="pf-explore-heading"><span>DESCUBRE TU ESPACIO</span><strong>Encuentra tu comunidad.</strong><small>Espacios de ejemplo para compartir aficiones.</small></div><div className="pf-explore-grid">{[["La sobremesa","Conversaciones","orange"],["Punto de partida","Proyectos creativos","blue"],["La partida","Gaming","violet"],["Zona tranquila","Un lugar para charlar","green"]].map((c,i)=><div key={i} className="pf-explore-card"><div className={"pf-explore-art "+c[2]}><span>{["✺","◈","▥","✳"][i]}</span></div><strong>{c[0]}</strong><small>{c[1]}</small></div>)}</div></div>}
+   {mode===2&&<div className="pf-app-mode pf-app-voice" key="voice"><div className="pf-voice-intro">La sala <span>· DEMO</span></div><div className="pf-voice-grid">{["Nora","Mateo","Luna","Invitado"].map((n,i)=><div key={n} className="pf-voice-tile"><div className={"pf-voice-avatar a-"+["orange","blue","violet","green"][i]}>{n[0]}</div><span>{n}</span><Mic size={12}/></div>)}</div><div className="pf-voice-controls"><span><Mic size={16}/></span><span><Video size={16}/></span><span className="pf-voice-end">Salir</span></div></div>}
+  </div>
+  <aside className="pf-app-members"><div className="pf-app-cat">EN EL GRUPO</div>{[["N","Nora","orange"],["M","Mateo","blue"],["L","Luna","violet"]].map((m,i)=><div className="pf-app-member" key={i}><span className={"pf-avatar a-"+m[2]}>{m[0]}</span><span>{m[1]}<small>En línea</small></span><i/></div>)}</aside>
+ </div>
+ </div>
+}
+function Project({detail=false}:{detail?:boolean}){
+ const [mode,setMode]=useState(0);
+ return <section id="proyectos" className="pf-section pf-showcase pf-tech-stage">
+  <div className="pf-frame-showcase">
+   <div className="pf-frame-heading">
+    <div className="pf-kicker-v5" data-motion="rise"><span>01</span><i/> TRABAJO SELECCIONADO</div>
+    <h2 data-motion="heading">Productos con una identidad propia. <IconCycle/></h2>
+    <p data-motion="rise">Diseño, desarrollo y evolución de un producto digital, desde el concepto hasta la experiencia.</p>
+   </div>
+   <div className="pf-project-showcase" data-motion="card">
+    <div className="pf-project-editorial">
+     <div className="pf-project-brand"><span className="pf-vertex-glyph" aria-hidden="true"><svg viewBox="0 0 42 42"><rect x="1" y="1" width="40" height="40" rx="10" fill="#f19772"/><path d="M21 7 34 15v12l-13 8-13-8V15Z" fill="#202024"/></svg></span><strong>Vertex</strong></div>
+     <p className="pf-project-slogan">Tu gente. Tu lugar.</p>
+     <p className="pf-project-text">Una plataforma de comunicación y comunidades en desarrollo. Exploro cómo los grupos de amigos pueden conversar, compartir espacios y personalizar su experiencia digital.</p>
+     <span className="pf-project-state"><span className="pf-status-dot"/> En desarrollo</span>
+     <div className="pf-project-links"><a className="pf-button pf-button-primary" href={vertex} target="_blank" rel="noreferrer">Visitar Vertex <ArrowUpRight size={16}/></a>{!detail&&<a href="/vertex" className="pf-project-more">Ver proyecto <ArrowRight size={15}/></a>}</div>
+    </div>
+    <div className="pf-showcase-visual pf-glass" data-glass>
+      <div className="pf-showcase-top"><span><i/> VISTA DE PRODUCTO</span><span>VERTEX / 01</span></div>
+      <div className="pf-demo-shell"><DemoWindow mode={mode}/></div>
+      <div className="pf-showcase-foot"><div className="pf-demo-tabs" role="group" aria-label="Explorar conceptos de Vertex">{demoTabs.map((t,i)=><button type="button" className={i===mode?"is-active":""} aria-pressed={i===mode} key={t} onClick={()=>setMode(i)}>{t}</button>)}</div><span>Vista conceptual · no es actividad real</span></div>
     </div>
    </div>
-   <div className="pf-story-bottom"><div className="pf-story-progress"><i/></div><span>Desplázate para explorar</span></div>
   </div>
  </section>;
 }
-function ArrowRightIcon(){return <ArrowUpRight size={15}/>}
-function Project({detail=false}:{detail?:boolean}){return <VertexStory detail={detail}/>}
 function About() {
   return (
     <section id="sobre-mi" className="pf-section">
@@ -314,33 +325,16 @@ export function Portfolio({ view = "home" }: { view?: View }) {
       <main id="contenido" className="pf-container pf-main">
         {home && (
           <>
-            <section id="top" className="pf-hero">
-              <span id="top:blackcrown" className="pf-legacy-anchor" aria-hidden="true" />
+            <section id="top" className="pf-hero pf-hero-v5">
+              <span id="top:blackcrown" className="pf-legacy-anchor" aria-hidden="true"/>
               <div className="pf-hero-copy">
-                <div className="pf-eyebrow pf-hero-eyebrow">
-                  <span className="pf-status-dot" /> GTNN / PORTFOLIO <span className="pf-hero-location">DESARROLLO INDEPENDIENTE</span>
-                </div>
-                <h1>
-                  <span className="pf-hero-line">Hola, soy Gtnn.</span><br/><em className="pf-hero-line">Creo productos<br className="pf-hero-break"/> digitales<span>.</span></em>
-                </h1>
-                <p className="pf-hero-description">
-                  Diseño interfaces, desarrollo aplicaciones y convierto ideas en proyectos que se pueden utilizar de verdad.
-                </p>
-                <div className="pf-hero-actions">
-                  <a className="pf-button pf-button-primary" href="#proyectos">
-                    Ver mi trabajo <ArrowDown size={18} />
-                  </a>
-                  <a className="pf-button pf-button-secondary" href="#sobre-mi">
-                    Conóceme <ArrowUpRight size={17} />
-                  </a>
-                </div>
-                <div className="pf-hero-foot" hidden>
-                  <span>Desarrollo web</span>
-                  <span>Aplicaciones</span>
-                  <span>Producto digital</span>
-                </div>
+                <div className="pf-eyebrow pf-hero-eyebrow"><span className="pf-status-dot"/> GTNN / DESARROLLO INDEPENDIENTE</div>
+                <h1><span className="pf-hero-line">Creo interfaces.</span><br/><em className="pf-hero-line">Desarrollo<br/>productos<span>.</span></em></h1>
+                <p className="pf-hero-description">Soy Gtnn. Diseño y construyo experiencias digitales, desde una idea hasta un producto que se puede utilizar.</p>
+                <div className="pf-hero-actions"><a className="pf-button pf-button-primary" href="#proyectos">Explorar mi trabajo <ArrowDown size={17}/></a><a className="pf-button pf-button-secondary" href="#sobre-mi">Sobre mí <ArrowUpRight size={16}/></a></div>
               </div>
-              <div className="pf-hero-object pf-glass" data-glass aria-hidden="true"><div className="pf-object-top"><span>GTNN / WORKROOM</span><span>2026</span></div><div className="pf-object-plane pf-plane-1"><span>01 / IDEA</span><strong>IDEA.</strong></div><div className="pf-object-plane pf-plane-2"><span>02 / DISEÑO</span><strong>DISEÑO.</strong></div><div className="pf-object-plane pf-plane-3"><span>03 / CÓDIGO</span><strong>CÓDIGO.</strong></div><div className="pf-object-bottom"><span>CREANDO EN INDEPENDIENTE</span><ArrowUpRight size={15}/></div></div>
+              <PixelField/>
+              <div className="pf-hero-rule" aria-hidden="true"><span>PORTFOLIO / 2026</span><span>DESPLÁZATE PARA EXPLORAR ↓</span></div>
             </section>
 
             <Project />
