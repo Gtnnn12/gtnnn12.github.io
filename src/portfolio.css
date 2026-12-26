@@ -22,3 +22,52 @@
 
 .pf-hero-object{width:100%;min-width:0}.pf-hero h1{letter-spacing:-.055em}.pf-scene-title{letter-spacing:-.065em}.pf-object-plane strong{letter-spacing:-.055em}.pf-scene-3copy h3{letter-spacing:-.055em}
 @media(max-width:720px){.pf-hero-object{aspect-ratio:auto;width:100%;max-width:100%;min-height:290px}}
+/* V4 motion finish: staggered in-view typography & refractive surfaces.
+   The server-rendered page remains visible without JS; reduced-motion users see the complete layout. */
+.pf-tech-heading{position:relative;overflow:visible}
+.pf-tech-heading h2>span,.pf-tech-heading h2>em{display:inline-block}
+.pf-tech-progress{height:1px;background:#ffffff13;position:relative;overflow:hidden;margin:-10px 0 15px}
+.pf-tech-progress i{height:100%;display:block;background:linear-gradient(90deg,#f19772 0%,#d77b59 25%,#f1977244 70%,transparent 100%);transform-origin:left center;transform:scaleX(1)}
+.pf-motion-pending:not(.pf-motion-in){opacity:0;transform:translateY(17px);filter:blur(7px)}
+.pf-motion-pending.pf-motion-in{opacity:1;transform:none;filter:none;animation:pf-motion-rise .82s cubic-bezier(.16,.84,.21,1) both}
+.pf-motion-pending[data-motion="heading"]:not(.pf-motion-in){transform:translateY(23px) scale(.99);filter:blur(8px)}
+.pf-motion-pending[data-motion="heading"].pf-motion-in{animation:pf-heading-rise .94s cubic-bezier(.17,.8,.24,1) both}
+.pf-tech-heading h2>em.pf-motion-in{animation-delay:115ms}
+.pf-tech-heading>p.pf-motion-in{animation-delay:145ms}
+.pf-tech-progress.pf-motion-pending:not(.pf-motion-in){opacity:1;transform:none;filter:none}
+.pf-tech-progress.pf-motion-pending:not(.pf-motion-in) i{transform:scaleX(0)}
+.pf-tech-progress.pf-motion-in{animation:none}
+.pf-tech-progress.pf-motion-in i{animation:pf-line-draw 1.15s .06s cubic-bezier(.2,.8,.23,1) both}
+.pf-tech-item.pf-motion-pending.pf-motion-in{animation:pf-row-rise .92s cubic-bezier(.14,.82,.22,1) both}
+.pf-tech-item:nth-child(2).pf-motion-pending.pf-motion-in{animation-delay:105ms}
+.pf-tech-item:nth-child(3).pf-motion-pending.pf-motion-in{animation-delay:210ms}
+.pf-tech-item.pf-motion-in .pf-tech-chip{animation:pf-chip-in .65s .22s cubic-bezier(.2,.78,.3,1) both}
+.pf-tech-item:nth-child(2).pf-motion-in .pf-tech-chip{animation-delay:.33s}
+.pf-tech-item:nth-child(3).pf-motion-in .pf-tech-chip{animation-delay:.44s}
+.pf-tech-item.pf-motion-in .pf-tech-chip:nth-child(2){animation-delay:.34s}
+.pf-tech-item.pf-motion-in .pf-tech-chip:nth-child(3){animation-delay:.46s}
+.pf-tech-item.pf-motion-in .pf-tech-chip:nth-child(4){animation-delay:.58s}
+@keyframes pf-motion-rise{from{opacity:0;transform:translateY(17px);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pf-heading-rise{from{opacity:0;transform:translateY(23px) scale(.99);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pf-row-rise{from{opacity:0;transform:translateY(28px) scale(.987);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pf-chip-in{from{opacity:0;transform:translateY(9px) scale(.96);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pf-line-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pf-glass{--glass-x:50%;--glass-y:0%;position:relative;isolation:isolate}
+.pf-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(ellipse 52% 130% at var(--glass-x) var(--glass-y),#fff1 0%,#f1977215 24%,transparent 67%);z-index:3;mix-blend-mode:screen}
+.pf-glass.pf-glass-active::after{opacity:.9}
+.pf-tech-item{position:relative;overflow:hidden;background:linear-gradient(110deg,#1d1c1b,#181818 67%);border:1px solid #ffffff20;box-shadow:inset 0 1px 0 #ffffff09,0 6px 16px #0001;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pf-tech-item::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 5%,#f5e8dc0a 40%,transparent 72%);opacity:.7;z-index:-1}
+.pf-tech-item:hover,.pf-tech-item:focus-within{background:linear-gradient(100deg,#262321,#1b1a19 75%);border-color:#f1977250;box-shadow:inset 0 1px 0 #ffffff13,0 11px 30px #0003;transform:translateY(-2px)}
+.pf-tech-title,.pf-tech-tags{position:relative;z-index:4}.pf-tech-title>span{display:grid;place-items:center;min-width:31px;height:31px;border-radius:8px;color:#f19772;background:#f1977210;border:1px solid #f1977222;transition:background .25s ease,transform .3s ease}
+.pf-tech-item:hover .pf-tech-title>span{background:#f1977227;transform:scale(1.05)}
+.pf-tech-tags .pf-tech-chip{background:linear-gradient(140deg,#32302e,#242321);border-color:#ffffff20;box-shadow:inset 0 1px 0 #fff1;transition:background .28s,border-color .28s,transform .28s;color:#e9e6e2}
+.pf-tech-tags .pf-tech-chip:hover{background:#433229;border-color:#f1977260;transform:translateY(-3px)}
+.pf-header{box-shadow:0 6px 30px #0001;backdrop-filter:blur(24px) saturate(115%)}
+.pf-navgithub{background:linear-gradient(145deg,#32302d,#252423);box-shadow:inset 0 1px 0 #ffffff14}
+.pf-film{box-shadow:inset 0 1px 0 #fff1,0 20px 70px #0009}
+.pf-contact-inner.pf-glass::after{background:radial-gradient(ellipse 45% 120% at var(--glass-x) var(--glass-y),#fff3,transparent 70%);mix-blend-mode:soft-light}
+@media(max-width:640px){.pf-tech-progress{margin:-5px 0 14px}.pf-tech-item.pf-motion-pending.pf-motion-in{animation-delay:0!important}.pf-tech-item:nth-child(2).pf-motion-in .pf-tech-chip,.pf-tech-item:nth-child(3).pf-motion-in .pf-tech-chip{animation-delay:.18s}.pf-tech-title>span{min-width:27px;height:27px;border-radius:6px}.pf-tech-item:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.pf-motion-pending,.pf-motion-pending:not(.pf-motion-in),.pf-motion-pending[data-motion="heading"],.pf-motion-pending.pf-motion-in,.pf-motion-in,.pf-motion-in .pf-tech-chip{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}.pf-tech-progress i{transform:scaleX(1)!important;animation:none!important}.pf-glass::after{opacity:0!important}.pf-tech-item:hover,.pf-tech-chip:hover{transform:none!important}}
+/* Offscreen reset intentionally waits until the complete element leaves the viewport. */
+.pf-hero-offscreen .pf-hero-line,.pf-hero-offscreen .pf-hero-object,.pf-hero-offscreen .pf-object-plane{animation:none!important}
+@media(prefers-reduced-motion:reduce){.pf-hero-offscreen .pf-hero-line,.pf-hero-offscreen .pf-hero-object{opacity:1!important;transform:none!important}}
