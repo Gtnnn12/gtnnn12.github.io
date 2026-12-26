@@ -56,7 +56,7 @@
     "Segoe UI",
     sans-serif;
   font-weight: 600;
-  letter-spacing: -0.063em;
+  letter-spacing: -0.052em;
   line-height: 1.02;
 }
 .pf h2 {
@@ -96,7 +96,7 @@
   gap: 9px;
   font-size: 1.45rem;
   font-weight: 700;
-  letter-spacing: -0.095em;
+  letter-spacing: -0.06em;
   width: max-content;
 }
 .pf-mark {
@@ -221,7 +221,7 @@
 .pf-hero h1 {
   font-size: clamp(5.3rem, 9.3vw, 9rem);
   line-height: 0.89;
-  letter-spacing: -0.105em;
+  letter-spacing: -0.066em;
   font-weight: 650;
   margin-left: -0.055em;
 }
@@ -476,7 +476,7 @@
 .pf-project-name {
   font-size: clamp(3.9rem, 8vw, 7.2rem) !important;
   margin: 10px 0 11px !important;
-  letter-spacing: -0.1em !important;
+  letter-spacing: -0.065em !important;
   line-height: 0.92 !important;
 }
 .pf-project-name span {
