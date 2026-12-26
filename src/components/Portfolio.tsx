@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowLeft,
@@ -28,22 +28,7 @@ const groups = [
   },
 ];
 
-function BrandMark({ large = false }: { large?: boolean }) {
-  return (
-    <svg
-      className={large ? "pf-mark pf-mark-large" : "pf-mark"}
-      viewBox="0 0 64 64"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M47 18.5A22 22 0 1 0 54 34H33v-8h29v8C61 50 48 62 32 62S2 49 2 32 15 2 32 2c10 0 19 5 25 12l-10 4.5Z"
-        fill="currentColor"
-      />
-      <path d="M42 35h13v8H42z" fill="#9EBAF9" />
-    </svg>
-  );
-}
+function BrandMark() { return null; }
 
 function Header({ home }: { home: boolean }) {
   const [menu, setMenu] = useState(false);
@@ -99,141 +84,12 @@ function Header({ home }: { home: boolean }) {
   );
 }
 
-function HeroArt() {
-  return (
-    <div className="pf-hero-art" aria-hidden="true">
-      <svg viewBox="0 0 560 540" className="pf-hero-svg" fill="none">
-        <defs>
-          <radialGradient id="halo">
-            <stop stopColor="#8296D8" stopOpacity=".31" />
-            <stop offset="1" stopColor="#181E32" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop stopColor="#E4EDFC" />
-            <stop offset=".34" stopColor="#8899BB" />
-            <stop offset=".65" stopColor="#2B344A" />
-            <stop offset="1" stopColor="#AEBAE8" />
-          </linearGradient>
-          <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-            <path d="M36 0H0V36" stroke="#A8B9EF" strokeOpacity=".075" />
-          </pattern>
-        </defs>
-        <circle cx="280" cy="270" r="248" fill="url(#halo)" />
-        <rect x="30" y="24" width="500" height="492" rx="38" fill="url(#grid)" />
-        <circle
-          cx="280"
-          cy="270"
-          r="204"
-          stroke="#8EA2DE"
-          strokeOpacity=".18"
-          strokeDasharray="2 9"
-        />
-        <circle cx="280" cy="270" r="184" stroke="#8EA2DE" strokeOpacity=".13" />
-        <ellipse
-          cx="280"
-          cy="270"
-          rx="232"
-          ry="152"
-          transform="rotate(-37 280 270)"
-          stroke="#B2C5FF"
-          strokeOpacity=".25"
-        />
-        <ellipse
-          cx="280"
-          cy="270"
-          rx="232"
-          ry="152"
-          transform="rotate(37 280 270)"
-          stroke="#B2C5FF"
-          strokeOpacity=".11"
-        />
-        <path d="M98 270h364M280 88v364" stroke="#9CACD8" strokeOpacity=".095" />
-        <circle cx="451" cy="133" r="4" fill="#B2C8FF" />
-        <circle cx="117" cy="404" r="3" fill="#9EBAF9" fillOpacity=".8" />
-        <g transform="translate(155 145) scale(3.9)">
-          <path
-            d="M47 18.5A22 22 0 1 0 54 34H33v-8h29v8C61 50 48 62 32 62S2 49 2 32 15 2 32 2c10 0 19 5 25 12l-10 4.5Z"
-            fill="#060911"
-            stroke="#313A4D"
-            strokeWidth="1.8"
-            transform="translate(1.7 2.8)"
-          />
-          <path
-            d="M47 18.5A22 22 0 1 0 54 34H33v-8h29v8C61 50 48 62 32 62S2 49 2 32 15 2 32 2c10 0 19 5 25 12l-10 4.5Z"
-            fill="url(#metal)"
-            stroke="#C1D1F8"
-            strokeOpacity=".6"
-            strokeWidth=".3"
-          />
-        </g>
-        <path
-          d="M58 62h26M58 62v26M502 62h-26M502 62v26M58 478h26M58 478v-26M502 478h-26M502 478v-26"
-          stroke="#A3B4E5"
-          strokeOpacity=".34"
-        />
-        <path d="M393 354h55v25h34" stroke="#9EBAF9" strokeOpacity=".4" />
-        <circle cx="482" cy="379" r="3" fill="#9EBAF9" />
-      </svg>
-      <div className="pf-art-meta">
-        <span>
-          <i /> IDENTIDAD DIGITAL
-        </span>
-        <span>GTNN / 2026</span>
-      </div>
-      <div className="pf-art-note">
-        <span>G.</span>
-        <p>
-          Ideas en movimiento.
-          <br />
-          Software con intención.
-        </p>
-      </div>
-    </div>
-  );
-}
-
 function VertexArt() {
-  return (
-    <div className="pf-vertex-art" aria-hidden="true">
-      <div className="pf-vertex-visual">
-        <div className="pf-orbit pf-orbit-one" />
-        <div className="pf-orbit pf-orbit-two" />
-        <div className="pf-orbit pf-orbit-three" />
-        <svg className="pf-vertex-mark" viewBox="0 0 140 118" fill="none">
-          <defs>
-            <linearGradient
-              id="vertexmark"
-              x1="10"
-              y1="0"
-              x2="128"
-              y2="116"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#F4F7FF" />
-              <stop offset="1" stopColor="#91AEF7" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M4 13h34L70 78l32-65h34L70 118 4 13Z"
-            fill="#657FAC"
-            opacity=".21"
-            transform="translate(0 4)"
-          />
-          <path d="M4 8h34L70 73l32-65h34L70 113 4 8Z" fill="url(#vertexmark)" />
-          <path d="M70 73 102 8h34L70 113V73Z" fill="#7B9CEE" opacity=".24" />
-        </svg>
-        <div className="pf-vertex-caption">
-          <span>V E R T E X</span>
-          <small>Comunicación · Comunidad</small>
-        </div>
-        <div className="pf-vertex-spark pf-spark-one" />
-        <div className="pf-vertex-spark pf-spark-two" />
-        <div className="pf-vertex-label">CONCEPTO VISUAL / 01</div>
-      </div>
-    </div>
-  );
+ return <div className="pf-vertex-art" onPointerMove={(e)=>{if(e.pointerType!=="mouse"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return; const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty("--rx",`${(e.clientY-r.top-r.height/2)/r.height*-4}deg`);e.currentTarget.style.setProperty("--ry",`${(e.clientX-r.left-r.width/2)/r.width*5}deg`)}} onPointerLeave={e=>{e.currentTarget.style.setProperty("--rx","0deg");e.currentTarget.style.setProperty("--ry","0deg")}}>
+ <div className="pf-vertex-visual"><div className="pf-art-top"><span>VERTEX</span><span>IDENTIDAD DIGITAL</span></div><div className="pf-orbit pf-o1"/><div className="pf-orbit pf-o2"/>
+ <div className="pf-vertex-caption"><svg className="pf-vertex-mark" viewBox="0 0 160 160" aria-hidden="true"><rect x="6" y="6" width="148" height="148" rx="33" fill="#f2a58c"/><path d="M80 27 131 57v46l-51 30-51-30V57Z" fill="#24212c"/></svg><strong>vertex</strong><small>Comunicación y comunidad</small></div>
+ <div className="pf-art-bottom"><span>Proyecto propio</span><a href={vertex} target="_blank" rel="noreferrer" aria-label="Abrir web oficial de Vertex"><ArrowUpRight size={19}/></a></div></div></div>
 }
-
 function Project({ detail = false }: { detail?: boolean }) {
   return (
     <section id="proyectos" className="pf-section pf-project-section">
@@ -244,13 +100,10 @@ function Project({ detail = false }: { detail?: boolean }) {
       {!detail && (
         <div className="pf-section-heading">
           <h2>
-            Construyendo
-            <br />
-            <em>lo que viene.</em>
+            Proyecto principal.
           </h2>
           <p>
-            Una idea propia, un producto real en desarrollo y el reto de transformar la comunicación
-            digital.
+            Un proyecto independiente para conectar amigos y comunidades.
           </p>
         </div>
       )}
@@ -277,7 +130,7 @@ function Project({ detail = false }: { detail?: boolean }) {
             <span>Electron</span>
             <span>Node.js</span>
           </div>
-          <div className="pf-project-links">
+          <div className="pf-project-actions">
             {detail ? (
               <a
                 className="pf-button pf-button-primary"
@@ -325,11 +178,7 @@ function About() {
       <div className="pf-about">
         <div>
           <h2>
-            Curiosidad.
-            <br />
-            Criterio.
-            <br />
-            <em>Creación.</em>
+            Me gusta construir.<br/><em>Y seguir mejorando.</em>
           </h2>
           <div className="pf-about-caption">
             <BrandMark />
@@ -374,9 +223,7 @@ function Tech() {
       </div>
       <div className="pf-section-heading">
         <h2>
-          El lenguaje
-          <br />
-          <em>de las ideas.</em>
+          Así doy forma<br/><em>a mis ideas.</em>
         </h2>
         <p>Tecnologías y herramientas con las que construyo y exploro proyectos digitales.</p>
       </div>
@@ -418,14 +265,12 @@ function Contact() {
       </div>
       <div className="pf-contact-inner">
         <div>
-          <p className="pf-eyebrow">CONVERSACIONES QUE SE CONVIERTEN EN IDEAS</p>
+          <p className="pf-eyebrow">¿TIENES ALGO EN MENTE?</p>
           <h2>
-            ¿Qué hacemos
-            <br />
-            <em>después?</em>
+            Hagamos algo<br/><em>interesante.</em>
           </h2>
           <p>
-            Descubre mis proyectos, propuestas y experimentos. Siempre hay algo nuevo que aprender.
+            Si quieres hablar de una web, una aplicación o un proyecto, puedes encontrarme aquí.
           </p>
         </div>
         <div className="pf-contact-links">
@@ -462,6 +307,12 @@ function Contact() {
 
 export function Portfolio({ view = "home" }: { view?: View }) {
   const home = view === "home";
+  useEffect(()=>{
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const obs=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add("pf-visible");obs.unobserve(entry.target)}}},{threshold:.08});
+    document.querySelectorAll(".pf-section").forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight)el.classList.add("pf-reveal");obs.observe(el)});
+    return ()=>obs.disconnect();
+  },[]);
   return (
     <div className="pf">
       <a className="pf-skip" href="#contenido">
@@ -475,42 +326,31 @@ export function Portfolio({ view = "home" }: { view?: View }) {
               <span id="top:blackcrown" className="pf-legacy-anchor" aria-hidden="true" />
               <div className="pf-hero-copy">
                 <div className="pf-eyebrow pf-hero-eyebrow">
-                  <span className="pf-status-dot" /> Portfolio independiente{" "}
-                  <span className="pf-eyebrow-divider" /> 2026
+                  <span className="pf-status-dot" /> GTNN / PORTFOLIO <span className="pf-hero-location">DESARROLLO INDEPENDIENTE</span>
                 </div>
                 <h1>
-                  Hola,
-                  <br />
-                  soy{" "}
-                  <em>
-                    Gtnn<span>.</span>
-                  </em>
+                  Hola, soy Gtnn.<br/><em>Creo productos digitales.</em>
                 </h1>
                 <p className="pf-hero-description">
-                  Diseño y desarrollo de productos digitales. Construyo ideas que conectan
-                  tecnología, creatividad y personas.
+                  Diseño interfaces, desarrollo aplicaciones y convierto ideas en proyectos que se pueden utilizar de verdad.
                 </p>
                 <div className="pf-hero-actions">
                   <a className="pf-button pf-button-primary" href="#proyectos">
-                    Ver mis proyectos <ArrowDown size={18} />
+                    Ver mi trabajo <ArrowDown size={18} />
                   </a>
                   <a className="pf-button pf-button-secondary" href="#sobre-mi">
-                    Sobre mí <ArrowUpRight size={17} />
+                    Conóceme <ArrowUpRight size={17} />
                   </a>
                 </div>
-                <div className="pf-hero-foot">
+                <div className="pf-hero-foot" hidden>
                   <span>Desarrollo web</span>
                   <span>Aplicaciones</span>
                   <span>Producto digital</span>
                 </div>
               </div>
-              <HeroArt />
+
             </section>
-            <div className="pf-scrollline" aria-hidden="true">
-              <span>SCROLL PARA EXPLORAR</span>
-              <i />
-              <span>01 — 04</span>
-            </div>
+
             <Project />
             <About />
             <Tech />
@@ -550,7 +390,7 @@ export function Portfolio({ view = "home" }: { view?: View }) {
             gtnn<span className="pf-accent">.</span>
           </span>
         </a>
-        <span>© 2026 Gtnn · Creando con intención.</span>
+        <span>© 2026 Gtnn</span>
         <a href={github} target="_blank" rel="noreferrer">
           GitHub <ArrowUpRight size={14} />
         </a>
