@@ -10,7 +10,6 @@ import {
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { useContentProtection } from "@/hooks/use-content-protection";
 
 function NotFoundComponent() {
   return (
@@ -74,27 +73,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Gtnn — Portafolio" },
-      { name: "description", content: "Portafolio de Gtnn, desarrollador de software." },
+      { title: "Gtnn — Diseño y desarrollo digital" },
+      {
+        name: "description",
+        content: "Portfolio independiente de Gtnn, desarrollo de productos digitales.",
+      },
       { name: "author", content: "Gtnn" },
-      { property: "og:title", content: "Gtnn — Portafolio" },
-      { property: "og:description", content: "Portafolio de Gtnn, desarrollador de software." },
+      { property: "og:title", content: "Gtnn — Diseño y desarrollo digital" },
+      {
+        property: "og:description",
+        content: "Portfolio independiente de Gtnn, desarrollo de productos digitales.",
+      },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Gtnnn12" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
-      },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -119,7 +117,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  useContentProtection();
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -243,7 +243,6 @@
   --nav-accent: #ffffff;
 }
 
-
 @utility btn-fill {
   position: relative;
   overflow: hidden;
@@ -392,17 +391,24 @@
   }
 }
 
-
 /* ===== Capas de fondo y bordes vivos ===== */
 
 @keyframes ascii-slide {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes border-travel {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
 }
 
 @utility border-travel {
@@ -424,48 +430,38 @@
     );
     background-size: 200% 100%;
     animation: border-travel 5s linear infinite;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
     mask-composite: exclude;
     pointer-events: none;
     z-index: 1;
   }
 }
 
-/* ===== Content protection (basic deterrents) ===== */
-body {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  user-select: none;
-}
-
-/* Allow text selection inside inputs/terminals so they remain usable */
-input,
-textarea,
-[contenteditable="true"] {
-  -webkit-user-select: text;
-  -moz-user-select: text;
-  user-select: text;
-}
-
-/* Prevent dragging images out of the page */
-img {
-  -webkit-user-drag: none;
-  user-drag: none;
-  pointer-events: none;
-}
-
 /* ===== Vertex ===== */
 
 @keyframes vertex-flow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
 }
 
 @keyframes vertex-pulse {
-  0%, 100% { filter: drop-shadow(0 0 16px color-mix(in oklab, var(--vertex-blue) 40%, transparent)); }
-  50% { filter: drop-shadow(0 0 52px color-mix(in oklab, var(--vertex-blue) 70%, transparent)); }
+  0%,
+  100% {
+    filter: drop-shadow(0 0 16px color-mix(in oklab, var(--vertex-blue) 40%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 52px color-mix(in oklab, var(--vertex-blue) 70%, transparent));
+  }
 }
 
 @utility vertex-gradient {
@@ -491,7 +487,9 @@ img {
 @utility vertex-ring {
   border: 1px solid color-mix(in oklab, var(--vertex-blue) 45%, transparent);
   color: #fff;
-  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  transition:
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
   &:hover {
     border-color: var(--vertex-blue);
     box-shadow: 0 0 30px -6px color-mix(in oklab, var(--vertex-blue) 70%, transparent);
@@ -502,8 +500,7 @@ img {
 @utility vertex-surface {
   background:
     radial-gradient(ellipse at 0% 0%, #1a1a1a, transparent 55%),
-    radial-gradient(ellipse at 100% 100%, #1a1a1a, transparent 55%),
-    #0a0a0a;
+    radial-gradient(ellipse at 100% 100%, #1a1a1a, transparent 55%), #0a0a0a;
 }
 
 @utility vertex-badge {
@@ -517,7 +514,9 @@ img {
   background: var(--vertex-blue);
   color: #0a0a0a;
   font-weight: 600;
-  transition: box-shadow 0.35s ease, transform 0.35s ease;
+  transition:
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
   &:hover {
     box-shadow: 0 0 42px -6px var(--vertex-blue);
     transform: translateY(-2px);
@@ -528,10 +527,15 @@ img {
   background: color-mix(in oklab, #141414 70%, transparent);
   backdrop-filter: blur(14px);
   border: 1px solid color-mix(in oklab, var(--vertex-blue) 22%, transparent);
-  transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+  transition:
+    box-shadow 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease;
   &:hover {
     border-color: color-mix(in oklab, var(--vertex-blue) 70%, transparent);
-    box-shadow: 0 18px 60px -22px var(--vertex-blue), 0 0 0 1px color-mix(in oklab, var(--vertex-purple) 30%, transparent);
+    box-shadow:
+      0 18px 60px -22px var(--vertex-blue),
+      0 0 0 1px color-mix(in oklab, var(--vertex-purple) 30%, transparent);
   }
 }
 
@@ -542,14 +546,16 @@ img {
 }
 
 @utility compare-row {
-  transition: background 0.35s ease, box-shadow 0.35s ease;
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease;
   &:hover {
     background: linear-gradient(
       90deg,
-      rgba(255,255,255,0.10),
-      rgba(255,255,255,0.04),
+      rgba(255, 255, 255, 0.1),
+      rgba(255, 255, 255, 0.04),
       transparent
     );
-    box-shadow: inset 0 0 30px -12px rgba(255,255,255,0.35);
+    box-shadow: inset 0 0 30px -12px rgba(255, 255, 255, 0.35);
   }
 }

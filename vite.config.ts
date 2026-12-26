@@ -49,5 +49,7 @@ export default defineConfig({
   },
   vite: {
     base,
+    // The static prerender only needs a loopback listener.
+    ...(staticExport ? { preview: { host: "127.0.0.1" } } : {}),
   },
 });

@@ -1,30 +1,21 @@
-# Gtnn — Portafolio
+# Gtnn — Portfolio digital
 
-Portafolio personal de Gtnn: desarrollador de software enfocado en seguridad, plugins y herramientas para comunidades digitales. Creador de NexCord y Vertex.
-
-Created by Gtnn12.
+Portfolio personal de Gtnn. Diseño y desarrollo de productos digitales independientes, con Vertex como proyecto destacado.
 
 ## Rutas
 
-- `/` — Portafolio
-- `/plugins` — Catálogo de plugins de NexCord
-- `/vertex` — Vertex, alternativa gratuita a Discord y TeamSpeak
+- `/` — Portada, proyecto destacado, perfil, herramientas y contacto.
+- `/vertex` — Presentación del proyecto en desarrollo.
+- `/plugins` — Página de transición, conservada para que los enlaces antiguos no fallen.
 
 ## Stack
 
-- TanStack Start
-- TanStack Router
-- React 19
-- TypeScript
-- Tailwind CSS
-- Vite
+TanStack Start, TanStack Router, React, TypeScript, Tailwind CSS y Vite.
 
 ## Desarrollo local
 
-Requiere [Bun](https://bun.sh).
-
 ```sh
-bun install
+bun install --frozen-lockfile
 bun run dev
 ```
 
@@ -34,4 +25,4 @@ bun run dev
 bun run build:static
 ```
 
-El resultado se genera en `dist/client` con `index.html` en la raíz. El workflow `.github/workflows/deploy-pages.yml` compila y publica el sitio automáticamente en cada push a `main`.
+La salida se genera en `dist/client`. El workflow `.github/workflows/deploy-pages.yml` despliega el sitio al hacer push a `main`. El diseño no depende de fuentes ni imágenes de terceros.
