@@ -84,90 +84,52 @@ function Header({ home }: { home: boolean }) {
   );
 }
 
-function VertexArt() {
- return <div className="pf-vertex-art" onPointerMove={(e)=>{if(e.pointerType!=="mouse"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return; const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty("--rx",`${(e.clientY-r.top-r.height/2)/r.height*-4}deg`);e.currentTarget.style.setProperty("--ry",`${(e.clientX-r.left-r.width/2)/r.width*5}deg`)}} onPointerLeave={e=>{e.currentTarget.style.setProperty("--rx","0deg");e.currentTarget.style.setProperty("--ry","0deg")}}>
- <div className="pf-vertex-visual"><div className="pf-art-top"><span>VERTEX</span><span>IDENTIDAD DIGITAL</span></div><div className="pf-orbit pf-o1"/><div className="pf-orbit pf-o2"/>
- <div className="pf-vertex-caption"><svg className="pf-vertex-mark" viewBox="0 0 160 160" aria-hidden="true"><rect x="6" y="6" width="148" height="148" rx="33" fill="#f2a58c"/><path d="M80 27 131 57v46l-51 30-51-30V57Z" fill="#24212c"/></svg><strong>vertex</strong><small>Comunicación y comunidad</small></div>
- <div className="pf-art-bottom"><span>Proyecto propio</span><a href={vertex} target="_blank" rel="noreferrer" aria-label="Abrir web oficial de Vertex"><ArrowUpRight size={19}/></a></div></div></div>
-}
-function Project({ detail = false }: { detail?: boolean }) {
-  return (
-    <section id="proyectos" className="pf-section pf-project-section">
-      <div className="pf-section-kicker">
-        <span>01</span>
-        <i /> Proyecto destacado
+const chapters = [
+ {n:"01",title:"Un lugar para tu gente.",desc:"Vertex nace para acercar la comunicación digital a los grupos de amigos y las comunidades.",label:"LA IDEA"},
+ {n:"02",title:"La interfaz también importa.",desc:"Diseño de interfaces, personalización y una app de escritorio pensada para sentirse cercana.",label:"EL PRODUCTO"},
+ {n:"03",title:"De la idea al lanzamiento.",desc:"Web y sistema de cuentas en desarrollo. Explora el sitio oficial para seguir las novedades.",label:"EN DESARROLLO"},
+];
+function VertexStory({detail=false}:{detail?:boolean}){
+ const [active,setActive]=useState(0);
+ useEffect(()=>{
+  const section=document.getElementById("proyectos");
+  if(!section)return;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced)return;
+  let frame=0; const update=()=>{
+   frame=0;
+   const box=section.getBoundingClientRect();const distance=Math.max(1,box.height-window.innerHeight);
+   if(window.innerWidth<=720)return;
+   const progress=Math.max(0,Math.min(1,-box.top/distance));
+   section.style.setProperty("--progress",String(progress));
+   const next=Math.min(2,Math.floor(progress*3));setActive(old=>old===next?old:next);
+  };
+  const scroll=()=>{if(!frame)frame=requestAnimationFrame(update)};
+  update();window.addEventListener("scroll",scroll,{passive:true});window.addEventListener("resize",scroll);
+  return ()=>{window.removeEventListener("scroll",scroll);window.removeEventListener("resize",scroll);if(frame)cancelAnimationFrame(frame)};
+ },[]);
+ function choose(n:number){setActive(n); const section=document.getElementById("proyectos");if(section&&window.innerWidth>720&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){const top=section.getBoundingClientRect().top+window.scrollY;const distance=Math.max(1,section.offsetHeight-window.innerHeight);window.scrollTo({top:top+distance*(n===2?.94:(n+.15)/3),behavior:"smooth"})}}
+ return <section id="proyectos" className="pf-section pf-project-section pf-story" data-active={active}>
+  <div className="pf-story-stick">
+   <div className="pf-story-top"><span><i/> PROYECTO DESTACADO / 01</span><span>VERTEX — CASO DE ESTUDIO</span></div>
+   <div className="pf-story-grid">
+    <div className="pf-story-copy"><div className="pf-project-state"><span className="pf-status-dot"/> En desarrollo</div><p className="pf-story-index">{chapters[active]!.n} / 03 <span>{chapters[active]!.label}</span></p><div className="pf-chapter-copy" key={active}><h2>{chapters[active]!.title}</h2><p>{chapters[active]!.desc}</p></div><div className="pf-story-actions"><a className="pf-button pf-button-primary" href={vertex} target="_blank" rel="noreferrer">Visitar Vertex <ArrowUpRight size={17}/></a>{!detail&&<a className="pf-textlink" href="/vertex">Más sobre el proyecto <ArrowRightIcon/></a>}</div></div>
+    <div className="pf-film" aria-label="Composición visual de Vertex, ilustración del concepto de producto">
+      <div className="pf-film-label"><span><i/> vertex.</span><span>CONCEPTO VISUAL — 0{active+1}</span></div>
+      <div className="pf-film-inner">
+       <div className="pf-scene pf-scene-0" aria-hidden={active!==0}><div className="pf-poster-shape pf-poster-a"/><div className="pf-poster-shape pf-poster-b"/><div className="pf-scene-title"><span>Haz sitio</span><span>para tu</span><strong>gente.</strong></div><span className="pf-small-stamp">COMUNICACIÓN<br/>Y COMUNIDAD</span></div>
+       <div className="pf-scene pf-scene-1" aria-hidden={active!==1}><span className="pf-scene-label">CONCEPTO · NO ES UNA CAPTURA</span><div className="pf-social-stack"><div className="pf-bubble pf-bubble-1"><span className="pf-dot-avatar">A</span><div><b>Conversaciones</b><small>La gente, en el centro.</small></div></div><div className="pf-bubble pf-bubble-2"><span className="pf-dot-avatar">#</span><div><b>Comunidades</b><small>Espacios compartidos.</small></div></div><div className="pf-bubble pf-bubble-3"><span className="pf-dot-avatar">♫</span><div><b>Salas de voz</b><small>Momentos en compañía.</small></div></div></div></div>
+       <div className="pf-scene pf-scene-2" aria-hidden={active!==2}><div className="pf-scene-3copy"><span>DESARROLLO INDEPENDIENTE</span><h3>De la idea.<br/>A la realidad<span>.</span></h3><div className="pf-story-taglist"><span>React</span><span>TypeScript</span><span>Electron</span><span>Node.js</span></div></div><div className="pf-ribbon" /></div>
       </div>
-      {!detail && (
-        <div className="pf-section-heading">
-          <h2>
-            Proyecto principal.
-          </h2>
-          <p>
-            Un proyecto independiente para conectar amigos y comunidades.
-          </p>
-        </div>
-      )}
-      <article className="pf-project">
-        <div className="pf-project-info">
-          <div className="pf-project-state">
-            <span className="pf-status-dot" /> En desarrollo
-          </div>
-          <div>
-            <p className="pf-eyebrow">PRODUCTO DIGITAL / 01</p>
-            <h2 className="pf-project-name">
-              Vertex<span>.</span>
-            </h2>
-            <p className="pf-project-lead">Haz sitio para tu gente.</p>
-            <p className="pf-project-text">
-              Una plataforma de comunicación y comunidades para conectar de una forma más personal.
-              Un proyecto independiente en el que exploro diseño de interfaces, experiencias de
-              escritorio y la infraestructura de un producto digital.
-            </p>
-          </div>
-          <div className="pf-project-tags">
-            <span>React</span>
-            <span>TypeScript</span>
-            <span>Electron</span>
-            <span>Node.js</span>
-          </div>
-          <div className="pf-project-actions">
-            {detail ? (
-              <a
-                className="pf-button pf-button-primary"
-                href={vertex}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Conocer Vertex <ArrowUpRight size={18} />
-              </a>
-            ) : (
-              <a className="pf-button pf-button-primary" href="/vertex">
-                Explorar proyecto <ArrowUpRight size={18} />
-              </a>
-            )}{" "}
-            {detail ? (
-              <a className="pf-textlink" href="/#proyectos">
-                Volver al portfolio <ArrowLeft size={16} />
-              </a>
-            ) : (
-              <a className="pf-textlink" href={vertex} target="_blank" rel="noreferrer">
-                Sitio de Vertex <ArrowUpRight size={16} />
-              </a>
-            )}
-          </div>
-        </div>
-        <VertexArt />
-      </article>
-      {detail && (
-        <p className="pf-detail-note">
-          Vertex está en desarrollo. Su alcance y disponibilidad pueden cambiar a medida que avance
-          la beta. Este portfolio describe el proyecto, no promete funciones todavía no verificadas.
-        </p>
-      )}
-    </section>
-  );
+      <div className="pf-film-bottom"><span>VERTEX / 2026</span><div className="pf-film-controls" role="group" aria-label="Capítulos de Vertex">{chapters.map((c,i)=><button type="button" className={i===active?"is-active":""} key={c.n} onClick={()=>choose(i)} aria-pressed={i===active} aria-label={c.label}>{c.n}</button>)}</div><span className="pf-film-count">0{active+1}:03</span></div>
+    </div>
+   </div>
+   <div className="pf-story-bottom"><div className="pf-story-progress"><i/></div><span>Desplázate para explorar</span></div>
+  </div>
+ </section>;
 }
-
+function ArrowRightIcon(){return <ArrowUpRight size={15}/>}
+function Project({detail=false}:{detail?:boolean}){return <VertexStory detail={detail}/>}
 function About() {
   return (
     <section id="sobre-mi" className="pf-section">
@@ -310,7 +272,7 @@ export function Portfolio({ view = "home" }: { view?: View }) {
   useEffect(()=>{
     if(window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     const obs=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add("pf-visible");obs.unobserve(entry.target)}}},{threshold:.08});
-    document.querySelectorAll(".pf-section").forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight)el.classList.add("pf-reveal");obs.observe(el)});
+    document.querySelectorAll(".pf-section:not(.pf-story)").forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight)el.classList.add("pf-reveal");obs.observe(el)});
     return ()=>obs.disconnect();
   },[]);
   return (
@@ -329,7 +291,7 @@ export function Portfolio({ view = "home" }: { view?: View }) {
                   <span className="pf-status-dot" /> GTNN / PORTFOLIO <span className="pf-hero-location">DESARROLLO INDEPENDIENTE</span>
                 </div>
                 <h1>
-                  Hola, soy Gtnn.<br/><em>Creo productos digitales.</em>
+                  <span className="pf-hero-line">Hola, soy Gtnn.</span><br/><em className="pf-hero-line">Creo productos<br className="pf-hero-break"/> digitales<span>.</span></em>
                 </h1>
                 <p className="pf-hero-description">
                   Diseño interfaces, desarrollo aplicaciones y convierto ideas en proyectos que se pueden utilizar de verdad.
@@ -348,7 +310,7 @@ export function Portfolio({ view = "home" }: { view?: View }) {
                   <span>Producto digital</span>
                 </div>
               </div>
-
+              <div className="pf-hero-object" aria-hidden="true"><div className="pf-object-top"><span>GTNN / WORKROOM</span><span>2026</span></div><div className="pf-object-plane pf-plane-1"><span>01 / IDEA</span><strong>IDEA.</strong></div><div className="pf-object-plane pf-plane-2"><span>02 / DISEÑO</span><strong>DISEÑO.</strong></div><div className="pf-object-plane pf-plane-3"><span>03 / CÓDIGO</span><strong>CÓDIGO.</strong></div><div className="pf-object-bottom"><span>CREANDO EN INDEPENDIENTE</span><ArrowUpRight size={15}/></div></div>
             </section>
 
             <Project />
